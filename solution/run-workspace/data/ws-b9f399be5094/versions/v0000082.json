@@ -1,0 +1,21 @@
+{
+  "format": "calib-workspace-manifest/1",
+  "version": 82,
+  "parent": 81,
+  "created_at": "2026-12-10T09:35:56.249Z",
+  "batch_id": "batch-3db1971ec4e346dcb012cbb6e5c81e8b",
+  "entries": {
+    "site-a/calib/probe-1": {
+      "blob": "a7f6c4209de6c56999641598cdaa1ff776646616271b9e611c3e10bfca69953e"
+    },
+    "site-a/calib/probe-2": {
+      "blob": "8f0682ca0eeae4c4c9899eca66c46a52d22a464134f2e519405cccd02c8d8f55"
+    },
+    "site-a/calib/probe-3": {
+      "blob": "238bafa6a9b34f377f117c712569a4be8be0cd73dfb61fda062d10bcf340c568"
+    },
+    "site-a/calib/probe-4": {
+      "blob": "e1042a52e2f8d3df5c1d27f02cb617c71f1eae3c3d013a0d23579e61973da1cd"
+    }
+  }
+}

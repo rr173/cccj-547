@@ -5,6 +5,42 @@
 JetStream **在线接管**到目标 JetStream，同时让短时离线的告警分析端用旧游标补齐
 它错过的每一次变更。
 
+## 新增：标定发布工作区（跨站同一版本）
+
+针对机组检定需要「同一套跨站标定值」的场景，新增**发布工作区**子系统
+（`calib_access/workspace/`，**纯标准库**实现，不依赖 nats/aiohttp/pytest）：
+
+- 值班员指定一组 `(站点, 桶, 探头键)`，用当时已有的两站标定值建立不可变初版 **v0**
+  （源可来自固定目录、运行中的接入端 HTTP API 或请求内联值）；
+- 发布以「预期当前版本号 + 一批写/删变更」做乐观并发：版本过时、探头越组、
+  批内同探头重复一律**整批拒绝**；同版本并发提交只有一个成功（即使改动不同探头）；
+  整批通过原子 `current.json` 切换提交，未提到的探头沿用当前值，成功返回新版本号；
+- 检定员开会话取得凭据并**钉住当时版本**，可分多次读取组内任意探头的原始字节或
+  缺失状态（包括开会时未查的探头）；不同会话可停在不同版本，后续发布不影响旧会话；
+  结束会话后旧凭据明确失败（409 `session_closed`，重启后亦然）；
+- 运维 GC 只回收当前版、未关闭会话钉版与 pin（含自动保留的初版 baseline）之外的
+  版本/ blob，与发布、开会话、读交错时服务不中断；
+- 提交协议 + fsync + flock + 重启恢复保证：强杀后已确认的发布/会话生效，未回执
+  发布可整批生效或舍弃，**部分持久内容永远不会成为当前版本**；
+- 验收负载（8 探头 × 甲乙两站、1024 批、每值独立 16 KiB 不可压缩字节、第 32 批后
+  两个 v32 会话、GC 后保留初版/v32/当前）实测 72/72 检查通过，工作区实际分配磁盘
+  比初版建立时仅多 **0.65 MiB**（上限 8 MiB；含临时文件与已删除仍占用文件，
+  排除导入来源）。
+
+```bash
+# 零依赖启动工作区服务
+python3 -m calib_access.workspace --data-dir ./run-workspace/data --port 8090
+# 单元/集成测试（含 SIGKILL 重启）
+python3 tests/unit/test_workspace.py
+# 完整题目验收（1024 批 + 并发/交错/崩溃/磁盘预算）
+./tests/acceptance/run_workspace_acceptance.sh
+```
+
+完整 API 契约、磁盘布局、崩溃协议、需求对照与实测证据见 **[WORKSPACE.md](WORKSPACE.md)**；
+结构化结果见 `run-workspace/workspace_acceptance_report.json`。装有 aiohttp 时，
+原入口加 `--workspace-data-dir <dir>` 即可把同一套 `/v1/workspaces` API 挂到
+`python -m calib_access` 的同一端口。
+
 ## 为什么需要它（原生 KV 的两个缺口）
 
 1. **普通 KV 监听会丢中间变更。** 甲站把 `probe-7` 从 `11` 改成 `12`、删除、再写回
@@ -83,10 +119,13 @@ JetStream **在线接管**到目标 JetStream，同时让短时离线的告警�
 
 ```
 calib_access/        接入层（config / backends / router / migration / changelog / server）
+calib_access/workspace/  发布工作区（store 持久核心 / api 契约 / stdlib server / client / sources / diskutil）
 clients/             持续读写客户端 workload.py、告警分析端 analyzer.py
 deploy/              Dockerfile.access / Dockerfile.client / docker-compose.yml / config/
-tests/unit/          单元测试（内存 FakeKV，覆盖路由、迁移、变更日志语义）
-tests/acceptance/    验收编排 orchestrate.py + run_local.sh / run_compose.sh
+tests/unit/          单元测试（内存 FakeKV，覆盖路由、迁移、变更日志语义；test_workspace.py 覆盖发布工作区）
+tests/acceptance/    原场景 orchestrate.py + run_local.sh / run_compose.sh；
+                     发布工作区 workspace_acceptance.py + run_workspace_acceptance.sh
+WORKSPACE.md         发布工作区完整设计、API、崩溃协议与验收证据
 ```
 
 ## 运行

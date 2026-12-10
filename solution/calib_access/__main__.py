@@ -19,6 +19,11 @@ def main() -> None:
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--log-level", default="INFO")
+    parser.add_argument(
+        "--workspace-data-dir",
+        default=None,
+        help="optional release-workspace data directory; mounts /v1/workspaces on this same port",
+    )
     args = parser.parse_args()
 
     logging.basicConfig(
@@ -29,10 +34,19 @@ def main() -> None:
     pool = BackendPool()
     log = ChangeLog()
     router = Router(args.config, pool, log)
-    app = make_app(router)
+
+    workspace_registry = None
+    if args.workspace_data_dir:
+        from .workspace.registry import WorkspaceRegistry
+
+        workspace_registry = WorkspaceRegistry(args.workspace_data_dir)
+
+    app = make_app(router, workspace_registry=workspace_registry)
 
     async def on_cleanup(app: web.Application) -> None:
         await pool.close()
+        if workspace_registry is not None:
+            workspace_registry.close_all()
 
     app.on_cleanup.append(on_cleanup)
     web.run_app(app, host=args.host, port=args.port, print=None)

@@ -1,0 +1,33 @@
+{
+  "format": "calib-workspace-manifest/1",
+  "version": 131,
+  "parent": 130,
+  "created_at": "2026-12-10T09:36:01.384Z",
+  "batch_id": "batch-05a2eceb4e5c4fadaeae4994c5b4febe",
+  "entries": {
+    "site-a/calib/probe-1": {
+      "blob": "dddd80e7b28b8cf675702559d5b0dbf0abcffbf84612082395e058d0c9756e14"
+    },
+    "site-a/calib/probe-2": {
+      "blob": "bffbd7803c7fd4175465da671461eb61cc387a3f859fe83016db1f8a11437e97"
+    },
+    "site-a/calib/probe-3": {
+      "blob": "a5518e61b20999856073e331aef88bbb8a4302f2a9436d986f942dacdeb8eb34"
+    },
+    "site-a/calib/probe-4": {
+      "blob": "7b1dc3375e5843bff21ca629b2ad8695eb9e5144e69280cfbf41a5fd569fb8b6"
+    },
+    "site-a/calib/probe-5": {
+      "blob": "6ac0d33418a16a391dd803518e613307ce62666a52eeca15b6e9f930d0c20eb0"
+    },
+    "site-a/calib/probe-6": {
+      "blob": "f8ad30afa696cdb523db370a538152835de4513a078a4476e7aec3576209c9df"
+    },
+    "site-a/calib/probe-7": {
+      "blob": "40d3c56717cec5ebda693e91efd8aaaa17e85c4d20f595074568d8e99eec976a"
+    },
+    "site-a/calib/probe-8": {
+      "blob": "4a558b94e76c604796b111d8ed8bf9887813f9e50d49513cf46f88fda3904b4a"
+    }
+  }
+}

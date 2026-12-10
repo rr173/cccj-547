@@ -1,0 +1,57 @@
+{
+  "format": "calib-workspace-manifest/1",
+  "version": 32,
+  "parent": 31,
+  "created_at": "2026-12-10T09:36:02.757Z",
+  "batch_id": "load-batch-00031",
+  "entries": {
+    "site-a/calib/probe-1": {
+      "blob": "98b6ae6cd685c37feb7b1bb5e056d31e33cff50fe8cbfdc466d2365982f1b7bc"
+    },
+    "site-a/calib/probe-2": {
+      "blob": "e97b2a60b7ff96c9770f338e03a4dec8fa52aea460b7f839f7cf7692e098f4ce"
+    },
+    "site-a/calib/probe-3": {
+      "blob": "f736ee88a1dd06a5f606c6a87b80aa7136f2f4b6ee2eab71e8ad4e0e0081c4e2"
+    },
+    "site-a/calib/probe-4": {
+      "blob": "b31825639d352d2b5635db7f4021da3cdcec4eac7c9056a4476ff2b9ea025010"
+    },
+    "site-a/calib/probe-5": {
+      "blob": "74c9855e60d9765f3769b9f550aff85261144267b527f31b3aa73ce3bd681562"
+    },
+    "site-a/calib/probe-6": {
+      "blob": "88e02a12bc1cf0624bb7f7598c43bcfa90ed46adab7ccc8e7c6bc1d39556549d"
+    },
+    "site-a/calib/probe-7": {
+      "blob": "e315a31f755a4edea1a92802be0bd47a9eecc3e2758ad3085addf140f021acd0"
+    },
+    "site-a/calib/probe-8": {
+      "blob": "c12ae6597b48f6554ce675642bfc9b749f8607561168e01376fac3722b1146f0"
+    },
+    "site-b/calib/probe-1": {
+      "blob": "bff1ffe5d8f8e43dbf62f230b89fc48d5da81fd1e13ea63ef1750a59646bfb73"
+    },
+    "site-b/calib/probe-2": {
+      "blob": "457ec7823c810ea7783ea23c8a3082ca5801eaa642b946b7023a1c5dda876dd9"
+    },
+    "site-b/calib/probe-3": {
+      "blob": "65e2f87203fb2060e8b3231a2cbd0ba790c23d9b6be896fffc172518a19a718f"
+    },
+    "site-b/calib/probe-4": {
+      "blob": "eb21a29aa984446fba617584cfca755ddef7ffb9ccc1c6d2f0fc1a94b1b37ec5"
+    },
+    "site-b/calib/probe-5": {
+      "blob": "85e22fb7936436c6f19825cc30b51db085cac767fe6918db27f1aac3231f8215"
+    },
+    "site-b/calib/probe-6": {
+      "blob": "6bfe802240e544a9a4c34ddad80754ecbda0a0f4c8483540e7238a804c2c3d77"
+    },
+    "site-b/calib/probe-7": {
+      "blob": "9c1f03b2b18ec07c5c5dfea07000829c3edd4a7c86ada9b193673747205c9726"
+    },
+    "site-b/calib/probe-8": {
+      "blob": "7b2dfc57181ee65350abd68af25f423a76b68b53076e8f1320b9f51a5398e473"
+    }
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "passed": true,
+  "checks_total": 72,
+  "checks_passed": 72,
+  "failures": [],
+  "parameters": {
+    "batches": 1024,
+    "value_size": 16384,
+    "keys": 8,
+    "sites": [
+      "site-a",
+      "site-b"
+    ],
+    "port": 42115
+  },
+  "summary": {
+    "load": {
+      "wid": "ws-6c965b77e7af",
+      "sess1": "sess-334cb736a0e9f17a.wGPKwJJbKElFZpiCvtR3x-NNutNPxPVZ",
+      "sess2": "sess-71cace1867d4b16f.Nj17v__3i9HY2cqYZQyX6cD9MF3IHx-8",
+      "disk": {
+        "root": "/workspace/solution/run-workspace/data/ws-6c965b77e7af",
+        "baseline_allocated_bytes": 380928,
+        "final_tree_allocated_bytes": 1064960,
+        "final_deleted_open_bytes": 0,
+        "final_total_allocated_bytes": 1064960,
+        "delta_bytes": 684032,
+        "delta_mib": 0.6523,
+        "limit_mib": 8,
+        "du_b1_bytes": 1064960,
+        "blob_file_count": 48,
+        "blob_allocated_bytes": 786432,
+        "gc_removed_blob_count": 2016,
+        "gc_freed_allocated_bytes": 33030144,
+        "du_per_dir": "944K\t/workspace/solution/run-workspace/data/ws-6c965b77e7af/blobs\n52K\t/workspace/solution/run-workspace/data/ws-6c965b77e7af/versions\n12K\t/workspace/solution/run-workspace/data/ws-6c965b77e7af/sessions\n12K\t/workspace/solution/run-workspace/data/ws-6c965b77e7af/pins\n4.0K\t/workspace/solution/run-workspace/data/ws-6c965b77e7af/tmp",
+        "source_dir_bytes": 282624
+      },
+      "elapsed_batches_s": 33.6
+    },
+    "disk": {
+      "root": "/workspace/solution/run-workspace/data/ws-6c965b77e7af",
+      "baseline_allocated_bytes": 380928,
+      "final_tree_allocated_bytes": 1064960,
+      "final_deleted_open_bytes": 0,
+      "final_total_allocated_bytes": 1064960,
+      "delta_bytes": 684032,
+      "delta_mib": 0.6523,
+      "limit_mib": 8,
+      "du_b1_bytes": 1064960,
+      "blob_file_count": 48,
+      "blob_allocated_bytes": 786432,
+      "gc_removed_blob_count": 2016,
+      "gc_freed_allocated_bytes": 33030144,
+      "du_per_dir": "944K\t/workspace/solution/run-workspace/data/ws-6c965b77e7af/blobs\n52K\t/workspace/solution/run-workspace/data/ws-6c965b77e7af/versions\n12K\t/workspace/solution/run-workspace/data/ws-6c965b77e7af/sessions\n12K\t/workspace/solution/run-workspace/data/ws-6c965b77e7af/pins\n4.0K\t/workspace/solution/run-workspace/data/ws-6c965b77e7af/tmp",
+      "source_dir_bytes": 282624
+    }
+  },
+  "checks": [
+    {
+      "label": "func workspace created at version 0 with 16 members",
+      "ok": true,
+      "detail": "{\"current_version\": 0, \"member_count\": 16}"
+    },
+    {
+      "label": "initial v0 imported all 16 source values byte-for-byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "stale expected version -> 409 stale_version",
+      "ok": true,
+      "detail": "got status=409 code=stale_version body={'error': 'stale_version', 'message': 'expected version 999, but the current version is 0', 'details': {'expected_version': 999, 'current_version': 0}}"
+    },
+    {
+      "label": "duplicate probe in batch -> 400 duplicate_probe_in_batch",
+      "ok": true,
+      "detail": "got status=400 code=duplicate_probe_in_batch body={'error': 'duplicate_probe_in_batch', 'message': \"probe 'site-a/calib/probe-1' appears multiple times in the batch\", 'details': {'coord_id': 'site-a/calib/probe-1'}}"
+    },
+    {
+      "label": "out-of-group probe -> 400 probe_out_of_group",
+      "ok": true,
+      "detail": "got status=400 code=probe_out_of_group body={'error': 'probe_out_of_group', 'message': \"probe 'site-c/calib/rogue' is outside the workspace group\", 'details': {'coord_id': 'site-c/calib/rogue'}}"
+    },
+    {
+      "label": "batch without changes -> 400",
+      "ok": true,
+      "detail": "got status=400 code=invalid_request body={'error': 'invalid_request', 'message': \"'changes' must be a list\"}"
+    },
+    {
+      "label": "all rejected batches left current at v0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "8 concurrent same-version batches: exactly one commits, seven get stale_version",
+      "ok": true,
+      "detail": "[[\"ok\", 1, 7], [\"err\", \"stale_version\", 3], [\"err\", \"stale_version\", 0], [\"err\", \"stale_version\", 4], [\"err\", \"stale_version\", 2], [\"err\", \"stale_version\", 6], [\"err\", \"stale_version\", 5], [\"err\", \"stale_version\", 1]]"
+    },
+    {
+      "label": "race winner advanced current to v1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "race winner's change is present at v1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "seven losing batches were wholly rejected (their probes unchanged at v1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "session opened after race pins version 1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "label": "new session follows current version 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "old session still reads its pinned v1 bytes after v2 release",
+      "ok": true,
+      "detail": "got 16384 bytes"
+    },
+    {
+      "label": "new session reads v2 marker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "session after delete pins v3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "post-delete session reads missing state (404 -> None)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "v2 session still reads the pre-delete site-b/probe-3 bytes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "batch session read reports explicit missing/present flags",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "closed session credential -> 409 session_closed",
+      "ok": true,
+      "detail": "got status=409 code=session_closed body={'error': 'session_closed', 'message': 'session sess-7b10979bdda8d758 has been closed', 'details': {'session_id': 'sess-7b10979bdda8d758', 'closed_at': '2026-12-10T09:35:52.100Z'}}"
+    },
+    {
+      "label": "unknown credential -> 401 invalid_session_credential",
+      "ok": true,
+      "detail": "got status=401 code=invalid_session_credential body={'error': 'invalid_session_credential', 'message': 'unknown session credential'}"
+    },
+    {
+      "label": "GC interleave: pin session on v3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "GC/publish/session interleaving: pinned reads stayed consistent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "interleaved session reads executed (342)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "pinned v3 session fully readable after interleaved GC/publish",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "current version 82 readable after interleaving",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "after closing the pinning session and GC, v3 manifest is reclaimed",
+      "ok": true,
+      "detail": "{\"0\": true, \"82\": true}"
+    },
+    {
+      "label": "crash cycle 1: current v47 after restart is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 1: all 41 confirmed storm batches intact after restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 1: pre-kill open session still reads its pinned version",
+      "ok": true,
+      "detail": "got 224 bytes"
+    },
+    {
+      "label": "crash cycle 1: pre-closed session still fails after restart",
+      "ok": true,
+      "detail": "got status=409 code=session_closed body={'error': 'session_closed', 'message': 'session sess-fd722d5c841ca4d1 has been closed', 'details': {'session_id': 'sess-fd722d5c841ca4d1', 'closed_at': '2026-12-10T09:35:56.559Z'}}"
+    },
+    {
+      "label": "crash cycle 1: publish continues after restart (v48)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 1: GC works after restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 2: current v89 after restart is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 2: all 41 confirmed storm batches intact after restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 2: pre-kill open session still reads its pinned version",
+      "ok": true,
+      "detail": "got 224 bytes"
+    },
+    {
+      "label": "crash cycle 2: pre-closed session still fails after restart",
+      "ok": true,
+      "detail": "got status=409 code=session_closed body={'error': 'session_closed', 'message': 'session sess-fd722d5c841ca4d1 has been closed', 'details': {'session_id': 'sess-fd722d5c841ca4d1', 'closed_at': '2026-12-10T09:35:56.559Z'}}"
+    },
+    {
+      "label": "crash cycle 2: publish continues after restart (v90)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 2: GC works after restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 3: current v130 after restart is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 3: all 40 confirmed storm batches intact after restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 3: pre-kill open session still reads its pinned version",
+      "ok": true,
+      "detail": "got 224 bytes"
+    },
+    {
+      "label": "crash cycle 3: pre-closed session still fails after restart",
+      "ok": true,
+      "detail": "got status=409 code=session_closed body={'error': 'session_closed', 'message': 'session sess-fd722d5c841ca4d1 has been closed', 'details': {'session_id': 'sess-fd722d5c841ca4d1', 'closed_at': '2026-12-10T09:35:56.559Z'}}"
+    },
+    {
+      "label": "crash cycle 3: publish continues after restart (v131)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "crash cycle 3: GC works after restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "baseline workspace is small (<4 MiB)",
+      "ok": true,
+      "detail": "380928"
+    },
+    {
+      "label": "load workspace v0 == imported source for all 16 coordinates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "explicit retention pin on initial version v0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "generated 16KiB values are incompressible (gzip 16407 / 16384 bytes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "two verifier sessions opened right after batch 32 both pin version 32",
+      "ok": true,
+      "detail": "32,32"
+    },
+    {
+      "label": "all 1024 batches committed; current version == 1024",
+      "ok": true,
+      "detail": "elapsed 33.6s"
+    },
+    {
+      "label": "session-1(v32): all 16 probes + batch read + repeated reads match pinned v32 bytes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "session-2(v32): all 16 probes + batch read + repeated reads match pinned v32 bytes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "current v1024 all 16 probes match the latest batch state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "initial v0 still readable after 1024 batches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "v32 and current views differ for all 16 coordinates (pinning matters)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "GC interleaved with v32 session reads without errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "concurrent session reads during GC (114)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "GC live set is exactly baseline v0, session-pinned v32, current v1024",
+      "ok": true,
+      "detail": "[0, 32, 1024]"
+    },
+    {
+      "label": "GC reclaimed 1022 old manifests (expected 1022)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "second GC reclaims nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "session-1(v32) after GC: all 16 probes + batch read + repeated reads match pinned v32 bytes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "session-2(v32) after GC: all 16 probes + batch read + repeated reads match pinned v32 bytes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "current v1024 readable and correct after GC",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "baseline v0 readable after GC",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "only v0, v32 and current manifests remain on disk",
+      "ok": true,
+      "detail": "[{\"version\": 0, \"manifest\": \"versions/v0000000.json\", \"parent\": null, \"batch_id\": \"init-a7fe88c85749489d8df45f745d1c283b\", \"created_at\": \"2026-12-10T09:36:01.563Z\", \"live\": true}, {\"version\": 32, \"manifest\": \"versions/v0000032.json\", \"parent\": 31, \"batch_id\": \"load-batch-00031\", \"created_at\": \"2026-12-10T09:36:02.757Z\", \"live\": true}, {\"version\": 1024, \"manifest\": \"versions/v0001024.json\", \"parent\": 1023, \"batch_id\": \"load-batch-01023\", \"created_at\": \"2026-12-10T09:36:35.201Z\", \"live\": true}]"
+    },
+    {
+      "label": "no deleted-but-still-open workspace files held by the server",
+      "ok": true,
+      "detail": "0 bytes"
+    },
+    {
+      "label": "no leftover temp files after commit/GC/recovery",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "label": "allocated workspace growth 684032 bytes (0.652 MiB) <= 8 MiB over baseline",
+      "ok": true,
+      "detail": "base=380928 final=1064960"
+    },
+    {
+      "label": "st_blocks accounting agrees with GNU du",
+      "ok": true,
+      "detail": "st_blocks=1064960 du=1064960"
+    },
+    {
+      "label": "after final restart both v32 sessions still read their pinned bytes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "after final restart current v1024 is intact",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

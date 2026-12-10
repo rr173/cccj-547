@@ -1,0 +1,28 @@
+{
+  "format": "calib-workspace/1",
+  "id": "ws-b9f399be5094",
+  "name": "interleave",
+  "created_at": "2026-12-10T09:35:52.114Z",
+  "members": [
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-1"
+    },
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-2"
+    },
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-3"
+    },
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-4"
+    }
+  ]
+}

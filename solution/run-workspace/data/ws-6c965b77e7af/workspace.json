@@ -1,0 +1,88 @@
+{
+  "format": "calib-workspace/1",
+  "id": "ws-6c965b77e7af",
+  "name": "load",
+  "created_at": "2026-12-10T09:36:01.446Z",
+  "members": [
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-1"
+    },
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-2"
+    },
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-3"
+    },
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-4"
+    },
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-5"
+    },
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-6"
+    },
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-7"
+    },
+    {
+      "site": "site-a",
+      "bucket": "calib",
+      "key": "probe-8"
+    },
+    {
+      "site": "site-b",
+      "bucket": "calib",
+      "key": "probe-1"
+    },
+    {
+      "site": "site-b",
+      "bucket": "calib",
+      "key": "probe-2"
+    },
+    {
+      "site": "site-b",
+      "bucket": "calib",
+      "key": "probe-3"
+    },
+    {
+      "site": "site-b",
+      "bucket": "calib",
+      "key": "probe-4"
+    },
+    {
+      "site": "site-b",
+      "bucket": "calib",
+      "key": "probe-5"
+    },
+    {
+      "site": "site-b",
+      "bucket": "calib",
+      "key": "probe-6"
+    },
+    {
+      "site": "site-b",
+      "bucket": "calib",
+      "key": "probe-7"
+    },
+    {
+      "site": "site-b",
+      "bucket": "calib",
+      "key": "probe-8"
+    }
+  ]
+}

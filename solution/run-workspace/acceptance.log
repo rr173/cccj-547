@@ -1,0 +1,126 @@
+[t=    0.0s] source seeded at /workspace/solution/run-workspace/source (8 keys x 2 stations x 16384B)
+[t=    0.3s] server started pid=20031 on port 42115 (log /workspace/solution/run-workspace/logs/workspace-server.log)
+[t=    0.3s] ==================== PHASE A: validation, CAS race, session pinning, GC interleaving ====================
+[t=    0.4s]   CHECK PASS: func workspace created at version 0 with 16 members
+[t=    0.4s]   CHECK PASS: initial v0 imported all 16 source values byte-for-byte
+[t=    0.4s]   CHECK PASS: stale expected version -> 409 stale_version
+[t=    0.5s]   CHECK PASS: duplicate probe in batch -> 400 duplicate_probe_in_batch
+[t=    0.5s]   CHECK PASS: out-of-group probe -> 400 probe_out_of_group
+[t=    0.5s]   CHECK PASS: batch without changes -> 400
+[t=    0.5s]   CHECK PASS: all rejected batches left current at v0
+[t=    0.5s]   CHECK PASS: 8 concurrent same-version batches: exactly one commits, seven get stale_version
+[t=    0.5s]   CHECK PASS: race winner advanced current to v1
+[t=    0.5s]   CHECK PASS: race winner's change is present at v1
+[t=    0.5s]   CHECK PASS: seven losing batches were wholly rejected (their probes unchanged at v1)
+[t=    0.5s]   CHECK PASS: session opened after race pins version 1
+[t=    0.5s]   CHECK PASS: new session follows current version 2
+[t=    0.5s]   CHECK PASS: old session still reads its pinned v1 bytes after v2 release
+[t=    0.5s]   CHECK PASS: new session reads v2 marker
+[t=    0.6s]   CHECK PASS: session after delete pins v3
+[t=    0.6s]   CHECK PASS: post-delete session reads missing state (404 -> None)
+[t=    0.6s]   CHECK PASS: v2 session still reads the pre-delete site-b/probe-3 bytes
+[t=    0.6s]   CHECK PASS: batch session read reports explicit missing/present flags
+[t=    0.6s]   CHECK PASS: closed session credential -> 409 session_closed
+[t=    0.6s]   CHECK PASS: unknown credential -> 401 invalid_session_credential
+[t=    0.6s] ==================== PHASE A2: GC concurrency on a dedicated workspace ====================
+[t=    0.7s]   CHECK PASS: GC interleave: pin session on v3
+[t=    4.8s]   CHECK PASS: GC/publish/session interleaving: pinned reads stayed consistent
+[t=    4.8s]   CHECK PASS: interleaved session reads executed (342)
+[t=    4.8s]   CHECK PASS: pinned v3 session fully readable after interleaved GC/publish
+[t=    4.8s]   CHECK PASS: current version 82 readable after interleaving
+[t=    4.8s]   CHECK PASS: after closing the pinning session and GC, v3 manifest is reclaimed
+[t=    4.8s] ==================== PHASE B: SIGKILL crash storms and restart recovery ====================
+[t=    6.3s] server SIGKILLed pid=20031
+[t=    6.3s]   crash cycle 1: storm recorded 41 confirmed batches before/at kill
+[t=    6.5s] server restarted pid=20868
+[t=    6.6s]   CHECK PASS: crash cycle 1: current v47 after restart is complete
+[t=    6.6s]   CHECK PASS: crash cycle 1: all 41 confirmed storm batches intact after restart
+[t=    6.6s]   CHECK PASS: crash cycle 1: pre-kill open session still reads its pinned version
+[t=    6.6s]   CHECK PASS: crash cycle 1: pre-closed session still fails after restart
+[t=    6.6s]   CHECK PASS: crash cycle 1: publish continues after restart (v48)
+[t=    6.7s]   CHECK PASS: crash cycle 1: GC works after restart
+[t=    7.9s] server SIGKILLed pid=20868
+[t=    7.9s]   crash cycle 2: storm recorded 41 confirmed batches before/at kill
+[t=    8.1s] server restarted pid=21009
+[t=    8.2s]   CHECK PASS: crash cycle 2: current v89 after restart is complete
+[t=    8.2s]   CHECK PASS: crash cycle 2: all 41 confirmed storm batches intact after restart
+[t=    8.2s]   CHECK PASS: crash cycle 2: pre-kill open session still reads its pinned version
+[t=    8.2s]   CHECK PASS: crash cycle 2: pre-closed session still fails after restart
+[t=    8.3s]   CHECK PASS: crash cycle 2: publish continues after restart (v90)
+[t=    8.3s]   CHECK PASS: crash cycle 2: GC works after restart
+[t=    9.5s] server SIGKILLed pid=21009
+[t=    9.5s]   crash cycle 3: storm recorded 40 confirmed batches before/at kill
+[t=    9.8s] server restarted pid=21148
+[t=    9.8s]   CHECK PASS: crash cycle 3: current v130 after restart is complete
+[t=    9.9s]   CHECK PASS: crash cycle 3: all 40 confirmed storm batches intact after restart
+[t=    9.9s]   CHECK PASS: crash cycle 3: pre-kill open session still reads its pinned version
+[t=    9.9s]   CHECK PASS: crash cycle 3: pre-closed session still fails after restart
+[t=    9.9s]   CHECK PASS: crash cycle 3: publish continues after restart (v131)
+[t=    9.9s]   CHECK PASS: crash cycle 3: GC works after restart
+[t=    9.9s] ==================== PHASE C: acceptance load — 8 keys x 2 stations, 1024 batches x 16384B ====================
+[t=   10.1s] baseline allocated after initial version: 380928 bytes (380928 tree, 21 files, deleted-open=0)
+[t=   10.1s]   CHECK PASS: baseline workspace is small (<4 MiB)
+[t=   10.1s]   CHECK PASS: load workspace v0 == imported source for all 16 coordinates
+[t=   10.1s]   CHECK PASS: explicit retention pin on initial version v0
+[t=   10.1s]   CHECK PASS: generated 16KiB values are incompressible (gzip 16407 / 16384 bytes)
+[t=   11.3s]   CHECK PASS: two verifier sessions opened right after batch 32 both pin version 32
+[t=   14.4s]   batch 128/1024 committed (version 128), elapsed 4.3s
+[t=   18.9s]   batch 256/1024 committed (version 256), elapsed 8.8s
+[t=   23.0s]   batch 384/1024 committed (version 384), elapsed 12.9s
+[t=   26.9s]   batch 512/1024 committed (version 512), elapsed 16.8s
+[t=   31.1s]   batch 640/1024 committed (version 640), elapsed 21.0s
+[t=   35.3s]   batch 768/1024 committed (version 768), elapsed 25.2s
+[t=   39.5s]   batch 896/1024 committed (version 896), elapsed 29.4s
+[t=   43.7s]   batch 1024/1024 committed (version 1024), elapsed 33.6s
+[t=   43.8s]   CHECK PASS: all 1024 batches committed; current version == 1024
+[t=   43.8s] load batches done in 33.6s (30 batches/s)
+[t=   43.8s]   CHECK PASS: session-1(v32): all 16 probes + batch read + repeated reads match pinned v32 bytes
+[t=   43.9s]   CHECK PASS: session-2(v32): all 16 probes + batch read + repeated reads match pinned v32 bytes
+[t=   43.9s]   CHECK PASS: current v1024 all 16 probes match the latest batch state
+[t=   43.9s]   CHECK PASS: initial v0 still readable after 1024 batches
+[t=   43.9s]   CHECK PASS: v32 and current views differ for all 16 coordinates (pinning matters)
+[t=   44.5s]   CHECK PASS: GC interleaved with v32 session reads without errors
+[t=   44.5s]   CHECK PASS: concurrent session reads during GC (114)
+[t=   44.5s]   CHECK PASS: GC live set is exactly baseline v0, session-pinned v32, current v1024
+[t=   44.5s]   CHECK PASS: GC reclaimed 1022 old manifests (expected 1022)
+[t=   44.5s]   CHECK PASS: second GC reclaims nothing
+[t=   44.5s]   CHECK PASS: session-1(v32) after GC: all 16 probes + batch read + repeated reads match pinned v32 bytes
+[t=   44.6s]   CHECK PASS: session-2(v32) after GC: all 16 probes + batch read + repeated reads match pinned v32 bytes
+[t=   44.6s]   CHECK PASS: current v1024 readable and correct after GC
+[t=   44.6s]   CHECK PASS: baseline v0 readable after GC
+[t=   44.6s]   CHECK PASS: only v0, v32 and current manifests remain on disk
+[t=   45.1s]   CHECK PASS: no deleted-but-still-open workspace files held by the server
+[t=   45.1s]   CHECK PASS: no leftover temp files after commit/GC/recovery
+[t=   45.1s]   CHECK PASS: allocated workspace growth 684032 bytes (0.652 MiB) <= 8 MiB over baseline
+[t=   45.1s] disk accounting: base=380928 final(tree=1064960, deleted-open=0) delta=684032
+[t=   45.1s] du -B1 summary=1064960 bytes; per-dir:
+944K	/workspace/solution/run-workspace/data/ws-6c965b77e7af/blobs
+52K	/workspace/solution/run-workspace/data/ws-6c965b77e7af/versions
+12K	/workspace/solution/run-workspace/data/ws-6c965b77e7af/sessions
+12K	/workspace/solution/run-workspace/data/ws-6c965b77e7af/pins
+4.0K	/workspace/solution/run-workspace/data/ws-6c965b77e7af/tmp
+
+[t=   45.1s]   CHECK PASS: st_blocks accounting agrees with GNU du
+[t=   45.1s] DISK EVIDENCE: {
+  "root": "/workspace/solution/run-workspace/data/ws-6c965b77e7af",
+  "baseline_allocated_bytes": 380928,
+  "final_tree_allocated_bytes": 1064960,
+  "final_deleted_open_bytes": 0,
+  "final_total_allocated_bytes": 1064960,
+  "delta_bytes": 684032,
+  "delta_mib": 0.6523,
+  "limit_mib": 8,
+  "du_b1_bytes": 1064960,
+  "blob_file_count": 48,
+  "blob_allocated_bytes": 786432,
+  "gc_removed_blob_count": 2016,
+  "gc_freed_allocated_bytes": 33030144,
+  "source_dir_bytes": 282624
+}
+[t=   45.1s] ==================== PHASE D: final SIGKILL/restart of the load server ====================
+[t=   45.1s] server SIGKILLed pid=21148
+[t=   45.4s] server restarted pid=22534
+[t=   45.5s]   CHECK PASS: after final restart both v32 sessions still read their pinned bytes
+[t=   45.5s]   CHECK PASS: after final restart current v1024 is intact
+[t=   45.7s] report written to /workspace/solution/run-workspace/workspace_acceptance_report.json
+[t=   45.7s] ACCEPTANCE PASSED: 72 checks all green

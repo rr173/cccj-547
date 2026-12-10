@@ -1,0 +1,57 @@
+{
+  "format": "calib-workspace-manifest/1",
+  "version": 2,
+  "parent": 1,
+  "created_at": "2026-12-10T09:35:52.038Z",
+  "batch_id": "batch-932cfaac0a6e430d950ee28e49ce9d3f",
+  "entries": {
+    "site-a/calib/probe-1": {
+      "blob": "a1a0cae94a91666b197ec3de02e796076bb9ffdf8e1358b5c0ffbb7c65775239"
+    },
+    "site-a/calib/probe-2": {
+      "blob": "5fb8afd38ca452f22c7d5636296218195d4cacc5f4eb30cc200f2a258d53ea65"
+    },
+    "site-a/calib/probe-3": {
+      "blob": "b84041dacfe2784a7734284fa42f2becd6215d7889563e069153e6a1495553dd"
+    },
+    "site-a/calib/probe-4": {
+      "blob": "158f6fb6748d650a5016c3c7228d901b36adc95368b284cba810e9daa7383afd"
+    },
+    "site-a/calib/probe-5": {
+      "blob": "d83505b9fabfec00d602623987991ba11e2d08f8b8755e74d1e8bdc39b205002"
+    },
+    "site-a/calib/probe-6": {
+      "blob": "59aaa935f861ceff2ff62b7e73a09b4be202575597865d594df75866f6e8d3e4"
+    },
+    "site-a/calib/probe-7": {
+      "blob": "c1b60a7c6e15bc70e61180fdb23dcbe2061030531a38a8bd9be7682a6921840e"
+    },
+    "site-a/calib/probe-8": {
+      "blob": "b67c45b529300f6db90e75f4d0418fa01a7b394073728a6038fbbdc705c8e33d"
+    },
+    "site-b/calib/probe-1": {
+      "blob": "09f45e4517fce979582a1bd1ff8176334aa5613f6fc812c0e963e279733c7d83"
+    },
+    "site-b/calib/probe-2": {
+      "blob": "c521176eb80e184f28d5382ce01b9474a746d3b35290583d3c9a0b47206c26b4"
+    },
+    "site-b/calib/probe-3": {
+      "blob": "1b704c88db1011a738c3070c8f14fff841597ad5c88c9c478d912c37f2448386"
+    },
+    "site-b/calib/probe-4": {
+      "blob": "9cdb0013e74cf21b216d474c529e327801d27c21d0dfeeca785ae9d8c24ed039"
+    },
+    "site-b/calib/probe-5": {
+      "blob": "200ea3fc3ee94643059e5a7f356053dd96467e9df11cbb49abb8af299e74450a"
+    },
+    "site-b/calib/probe-6": {
+      "blob": "ba54c61bce9d75dc064ca0da1b3d9cd1f885de749498e567bb882ea8a31901be"
+    },
+    "site-b/calib/probe-7": {
+      "blob": "2a2b55b07fd4646bb64234cbc3dd355db872667a0e3067a7cab52a8f65723010"
+    },
+    "site-b/calib/probe-8": {
+      "blob": "753212a357833933b28263098f0ce5bc95adeb67bc443a7b431bd40369576d43"
+    }
+  }
+}

@@ -186,7 +186,7 @@ async def healthz(request: web.Request) -> web.Response:
     return _json({"status": "ok"})
 
 
-def make_app(router: Router) -> web.Application:
+def make_app(router: Router, workspace_registry=None) -> web.Application:
     app = web.Application(middlewares=[error_middleware])
     app["router"] = router
     key_pat = r"{key:[-/_=\.a-zA-Z0-9]+}"
@@ -202,4 +202,10 @@ def make_app(router: Router) -> web.Application:
     app.router.add_get("/admin/routes", list_routes)
     app.router.add_get("/admin/changes/{site}", dump_changes)
     app.router.add_get("/healthz", healthz)
+    if workspace_registry is not None:
+        # Optional release-workspace subsystem (stdlib durable store behind the
+        # same /v1/workspaces contract as the standalone ws_server).
+        from .workspace.aiohttp_app import add_workspace_routes
+
+        add_workspace_routes(app, workspace_registry)
     return app

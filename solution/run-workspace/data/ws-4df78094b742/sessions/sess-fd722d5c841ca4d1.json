@@ -1,0 +1,10 @@
+{
+  "format": "calib-workspace-session/1",
+  "session_id": "sess-fd722d5c841ca4d1",
+  "token_sha256": "40cd21a968709db2817703429d6a9dc6a42e6ea1eec27e5b89c9093f2c8124a4",
+  "version": 6,
+  "label": "closed-before-kill",
+  "created_at": "2026-12-10T09:35:56.550Z",
+  "closed": true,
+  "closed_at": "2026-12-10T09:35:56.559Z"
+}
