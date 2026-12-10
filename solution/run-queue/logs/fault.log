@@ -1,0 +1,4 @@
+[fieldqueue 16:50:16] gateway listening on http://127.0.0.1:47477 data_dir=/workspace/solution/run-queue/queue-fault nats=nats://127.0.0.1:42975 stream=FIELD_GATEWAY prefix=field.gateway
+[fieldqueue 16:50:16] connected to nats://127.0.0.1:42975; stream=FIELD_GATEWAY
+[fieldqueue 16:50:18] delivery retry for fault-a/fa-1 (order=1, failures=1): TimeoutError: nats: timeout
+[fieldqueue 16:50:19] reconciled fault-a/fa-1 -> stream seq 568 (original message recovered)

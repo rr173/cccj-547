@@ -1,0 +1,77 @@
+[accept 16:49:56] workdir=/workspace/solution/run-queue
+[accept 16:49:56] nats-server binary=/workspace/.tools/nats-server/nats-server-v2.10.26-linux-amd64/nats-server exists=True
+[accept 16:49:56] load: samples=512 value_size=98304 smoke=False
+[accept 16:49:57] nats-server up on nats://127.0.0.1:57891
+[accept 16:49:57] stream FIELD_GATEWAY ready: subjects=field.gateway.> dup_window=5.0s state={'first_seq': 0, 'last_seq': 0, 'messages': 0}
+
+==============================================================================
+  Phase 1/5 — disk acceptance: 512 x 96 KiB, two sources, two lists, reclaim, <=12 MiB
+==============================================================================
+  PASS  disk: empty-queue baseline measured
+  PASS  disk: generated bodies are independent and hard to compress
+  PASS  disk: at least 500 samples delivered before opening handover lists
+  PASS  disk: handover list A opened
+  PASS  disk: list A supports paged reads
+  PASS  disk: handover list B opened at a different time
+  PASS  disk: reclaim call succeeded under interleaving
+  PASS  disk: all 512 submissions returned acceptance (two sources concurrent)
+  PASS  disk: background list readers completed without error
+  PASS  disk: gateway reports 512 accepted and 512 delivered
+  PASS  disk: net queue allocation over empty queue <= 12 MiB (tree + temp + deleted-open counted)
+  PASS  disk: no deleted-but-still-open queue files remain after reclaim
+  PASS  disk: list A still reads exactly the state seen when opened
+  PASS  disk: list B still reads exactly the state seen when opened
+  PASS  disk: paging boundary read HL-000001
+  PASS  disk: page size 1 read HL-000001
+  PASS  disk: paging boundary read HL-000002
+  PASS  disk: page size 1 read HL-000002
+  PASS  disk: reclaimed old ids still dedup to same acceptance/seq and reject changed body
+  PASS  disk: target stream holds exactly the 512 disk messages (once each)
+  PASS  disk: every sample is retrievable from the stream by source+accept id with original bytes and real seq
+  PASS  disk: gateway verify API reports verified with matching hash online
+
+==============================================================================
+  Phase 2/5 — dedup matrix, cross-source ids, ordering, list freeze, restart
+==============================================================================
+  PASS  sem: accept/retry/mismatch/unknown matrix and delivery
+  PASS  sem: post-delivery retry returns original acceptance + same stream seq
+  PASS  sem: same accept id name on two sources are independent acceptances
+  PASS  sem: handover snapshot freezes state at open despite later delivery/accept
+  PASS  sem: reclaim works
+  PASS  sem: restart preserves delivered sequence, lists and dedup; new sends continue
+  PASS  sem: stream oracle confirms matrix, exactly-once and per-source ordering
+
+==============================================================================
+  Phase 3/5 — lost ack, dedup-window crossing + SIGKILL restart, proxy evidence
+==============================================================================
+  PASS  fault A: lost ack recovered within/around dedup window with original seq
+  PASS  fault B: gateway SIGKILLed after server stored fb-1 (ack dropped)
+[accept 16:50:20] fault B: waiting 7s to cross the server dedup window (window=5.0s)
+  PASS  fault B: after window expiry + restart, original seq recovered and no duplicate
+
+==============================================================================
+  Phase 4/5 — SIGKILL storm during accept/delivery/reclaim + handover survival
+==============================================================================
+  PASS  crash: two handover lists opened before kill storm
+  PASS  crash: submission driver survived kill/restart cycles
+  PASS  crash: every already-returned acceptance preserved with same order
+  PASS  crash: all planned acceptances delivered after storm
+  PASS  crash: each planned sample appears exactly once with correct body/seq after storms
+  PASS  crash: pre-storm handover lists survive kill storms and reclaim reads
+  PASS  crash: reclaim after kill-during-reclaim storm succeeds
+  PASS  crash: lists/dedup/seq intact after reclaim crashes; no deleted-open files
+
+==============================================================================
+  Phase 5/5 — JetStream offline acceptance, explicit unverifiable, recovery delivery
+==============================================================================
+  PASS  offline: gateway accepts all 8 samples while JetStream is down
+  PASS  offline: same-body retry returns same acceptance; changed body rejected while offline
+  PASS  offline: local status shows accepted; verify explicitly returns temporarily_unverifiable
+  PASS  offline: sender reports JetStream disconnected
+  PASS  offline: nats-server back on same port with persistent stream store
+  PASS  offline: all 8 accepted samples delivered after network restored
+  PASS  offline: exactly-once bodies/seqs and per-source ordering after restore; verify verified
+
+##############################################################################
+ACCEPTANCE PASSED: 47/47 checks; elapsed 62.8s
+report: /workspace/solution/run-queue/queue_acceptance_report.json

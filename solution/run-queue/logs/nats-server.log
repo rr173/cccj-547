@@ -1,0 +1,52 @@
+[4506] 2026/12/10 16:49:56.542055 [INF] Starting nats-server
+[4506] 2026/12/10 16:49:56.542193 [INF]   Version:  2.10.26
+[4506] 2026/12/10 16:49:56.542198 [INF]   Git:      [14fa949]
+[4506] 2026/12/10 16:49:56.542201 [INF]   Name:     NB5LGFUWPH4WLIBDA67ILOUCO2OMZSNYVDJN4HRWC5JI3PFZOHP4VAP6
+[4506] 2026/12/10 16:49:56.542206 [INF]   Node:     FutGxxZU
+[4506] 2026/12/10 16:49:56.542209 [INF]   ID:       NB5LGFUWPH4WLIBDA67ILOUCO2OMZSNYVDJN4HRWC5JI3PFZOHP4VAP6
+[4506] 2026/12/10 16:49:56.542803 [INF] Starting JetStream
+[4506] 2026/12/10 16:49:56.543041 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[4506] 2026/12/10 16:49:56.543054 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[4506] 2026/12/10 16:49:56.543057 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[4506] 2026/12/10 16:49:56.543059 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[4506] 2026/12/10 16:49:56.543062 [INF] 
+[4506] 2026/12/10 16:49:56.543064 [INF]          https://docs.nats.io/jetstream
+[4506] 2026/12/10 16:49:56.543066 [INF] 
+[4506] 2026/12/10 16:49:56.543069 [INF] ---------------- JETSTREAM ----------------
+[4506] 2026/12/10 16:49:56.543073 [INF]   Max Memory:      23.22 GB
+[4506] 2026/12/10 16:49:56.543076 [INF]   Max Storage:     102.55 GB
+[4506] 2026/12/10 16:49:56.543079 [INF]   Store Directory: "/workspace/solution/run-queue/nats-store/jetstream"
+[4506] 2026/12/10 16:49:56.543081 [INF] -------------------------------------------
+[4506] 2026/12/10 16:49:56.543726 [INF] Listening for client connections on 127.0.0.1:57891
+[4506] 2026/12/10 16:49:56.543764 [INF] Server is ready
+[4506] 2026/12/10 16:50:55.546125 [INF] Initiating Shutdown...
+[4506] 2026/12/10 16:50:55.546170 [INF] Initiating JetStream Shutdown...
+[4506] 2026/12/10 16:50:55.546666 [INF] JetStream Shutdown
+[4506] 2026/12/10 16:50:55.546824 [INF] Server Exiting..
+[6579] 2026/12/10 16:50:56.704945 [INF] Starting nats-server
+[6579] 2026/12/10 16:50:56.705082 [INF]   Version:  2.10.26
+[6579] 2026/12/10 16:50:56.705087 [INF]   Git:      [14fa949]
+[6579] 2026/12/10 16:50:56.705091 [INF]   Name:     NCTVLCJQ7GEMGR6CQO6GMLSOSAPW3IYXCZBR5QK5ETLMSICNFMNNIK2X
+[6579] 2026/12/10 16:50:56.705100 [INF]   Node:     B47bLmkL
+[6579] 2026/12/10 16:50:56.705104 [INF]   ID:       NCTVLCJQ7GEMGR6CQO6GMLSOSAPW3IYXCZBR5QK5ETLMSICNFMNNIK2X
+[6579] 2026/12/10 16:50:56.705503 [INF] Starting JetStream
+[6579] 2026/12/10 16:50:56.705639 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[6579] 2026/12/10 16:50:56.705646 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[6579] 2026/12/10 16:50:56.705649 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[6579] 2026/12/10 16:50:56.705652 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[6579] 2026/12/10 16:50:56.705654 [INF] 
+[6579] 2026/12/10 16:50:56.705663 [INF]          https://docs.nats.io/jetstream
+[6579] 2026/12/10 16:50:56.705666 [INF] 
+[6579] 2026/12/10 16:50:56.705669 [INF] ---------------- JETSTREAM ----------------
+[6579] 2026/12/10 16:50:56.705674 [INF]   Max Memory:      23.22 GB
+[6579] 2026/12/10 16:50:56.705677 [INF]   Max Storage:     102.50 GB
+[6579] 2026/12/10 16:50:56.705680 [INF]   Store Directory: "/workspace/solution/run-queue/nats-store/jetstream"
+[6579] 2026/12/10 16:50:56.705683 [INF] -------------------------------------------
+[6579] 2026/12/10 16:50:56.706400 [INF]   Starting restore for stream '$G > FIELD_GATEWAY'
+[6579] 2026/12/10 16:50:56.709459 [INF]   Restored 713 messages for stream '$G > FIELD_GATEWAY' in 1ms
+[6579] 2026/12/10 16:50:56.709682 [INF] Listening for client connections on 127.0.0.1:57891
+[6579] 2026/12/10 16:50:56.709704 [INF] Server is ready
+[6579] 2026/12/10 16:50:59.295661 [INF] Initiating Shutdown...
+[6579] 2026/12/10 16:50:59.295699 [INF] Initiating JetStream Shutdown...
+[6579] 2026/12/10 16:50:59.296109 [INF] JetStream Shutdown
+[6579] 2026/12/10 16:50:59.296235 [INF] Server Exiting..

@@ -1,0 +1,17 @@
+[fieldqueue 16:50:55] gateway listening on http://127.0.0.1:46579 data_dir=/workspace/solution/run-queue/queue-offline nats=nats://127.0.0.1:57891 stream=FIELD_GATEWAY prefix=field.gateway
+[fieldqueue 16:50:55] connected to nats://127.0.0.1:57891; stream=FIELD_GATEWAY
+[fieldqueue 16:50:55] nats error: UnexpectedEOF: nats: unexpected EOF
+[fieldqueue 16:50:55] NATS disconnected; queue keeps accepting, sender will retry
+[fieldqueue 16:50:56] nats error: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 57891)
+[fieldqueue 16:50:57] NATS reconnected
+[fieldqueue 16:50:57] published off-a/o-00 order=1 -> stream seq 714 (publish)
+[fieldqueue 16:50:57] published off-b/o-00 order=2 -> stream seq 715 (publish)
+[fieldqueue 16:50:57] published off-a/o-01 order=3 -> stream seq 716 (publish)
+[fieldqueue 16:50:57] published off-b/o-01 order=4 -> stream seq 717 (publish)
+[fieldqueue 16:50:57] published off-a/o-02 order=5 -> stream seq 718 (publish)
+[fieldqueue 16:50:57] published off-b/o-02 order=6 -> stream seq 719 (publish)
+[fieldqueue 16:50:57] published off-a/o-03 order=7 -> stream seq 720 (publish)
+[fieldqueue 16:50:57] published off-b/o-03 order=8 -> stream seq 721 (publish)
+[fieldqueue 16:50:58] received signal 15; shutting down
+[fieldqueue 16:50:59] NATS disconnected; queue keeps accepting, sender will retry
+[fieldqueue 16:50:59] gateway stopped

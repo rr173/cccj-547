@@ -1,0 +1,308 @@
+{
+  "passed": true,
+  "checks_total": 47,
+  "checks_passed": 47,
+  "failures": [],
+  "parameters": {
+    "samples": 512,
+    "value_size": 98304,
+    "smoke": false,
+    "stream": "FIELD_GATEWAY",
+    "subject_prefix": "field.gateway",
+    "duplicate_window_seconds": 5.0
+  },
+  "summary": {
+    "parameters": {
+      "samples": 512,
+      "value_size": 98304,
+      "smoke": false,
+      "stream": "FIELD_GATEWAY",
+      "subject_prefix": "field.gateway",
+      "duplicate_window_seconds": 5.0
+    },
+    "elapsed_seconds": 62.8,
+    "disk": {
+      "samples": 512,
+      "value_size": 98304,
+      "baseline_allocated_bytes": 4096,
+      "final_tree_allocated_bytes": 315392,
+      "final_deleted_open_bytes_pid": 0,
+      "final_deleted_open_bytes_all": 0,
+      "final_total_allocated_bytes": 315392,
+      "delta_bytes": 311296,
+      "delta_mib": 0.2969,
+      "limit_mib": 12,
+      "reclaim": {
+        "removed_tmp_files": 0,
+        "removed_orphan_or_delivered_blobs": 504,
+        "freed_allocated_bytes": 49545216,
+        "wal_compacted": true
+      },
+      "snap1_list": "HL-000001",
+      "snap1_open_delivered": 504,
+      "snap1_total": 504,
+      "snap2_list": "HL-000002",
+      "snap2_total": 504
+    },
+    "semantics": {
+      "stream_messages_after_sem": 567
+    },
+    "faults": {
+      "fa_dropped_ack": {
+        "stream": "FIELD_GATEWAY",
+        "seq": 568
+      },
+      "fb_original_seq": 569,
+      "fb_recovered_seq": 569,
+      "fb_copies": 1,
+      "proxy_dropped_total": 2
+    },
+    "crash": {
+      "confirmed": 99,
+      "driver_errors": 21,
+      "planned": 144,
+      "disk_delta": 90112
+    },
+    "offline": {
+      "accepted_while_down": 8,
+      "stream_messages_total": 721
+    }
+  },
+  "checks": [
+    {
+      "name": "disk: empty-queue baseline measured",
+      "ok": true,
+      "detail": "baseline_allocated=4096"
+    },
+    {
+      "name": "disk: generated bodies are independent and hard to compress",
+      "ok": true,
+      "detail": "gzip9=98352 vs raw=98304"
+    },
+    {
+      "name": "disk: at least 500 samples delivered before opening handover lists",
+      "ok": true,
+      "detail": "delivered=504 threshold=500 (threshold scales down only under --smoke) stats={'ok': True, 'total': 504, 'accepted': 0, 'delivered': 504, 'pending': 0, 'nats_connected': True, 'sender_last_error': None, 'sender_published': 504, 'sender_reconciled': 0}"
+    },
+    {
+      "name": "disk: handover list A opened",
+      "ok": true,
+      "detail": "list_id=HL-000001 total=504"
+    },
+    {
+      "name": "disk: list A supports paged reads",
+      "ok": true,
+      "detail": "page_total=504 got=32"
+    },
+    {
+      "name": "disk: handover list B opened at a different time",
+      "ok": true,
+      "detail": "A=HL-000001 B=HL-000002 totals A=504 B=504"
+    },
+    {
+      "name": "disk: reclaim call succeeded under interleaving",
+      "ok": true,
+      "detail": "removed_blobs=504 freed=49545216 compacted=True"
+    },
+    {
+      "name": "disk: all 512 submissions returned acceptance (two sources concurrent)",
+      "ok": true,
+      "detail": "results=512/512 errors=[]"
+    },
+    {
+      "name": "disk: background list readers completed without error",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "name": "disk: gateway reports 512 accepted and 512 delivered",
+      "ok": true,
+      "detail": "{\"ok\": true, \"total\": 512, \"accepted\": 0, \"delivered\": 512, \"pending\": 0, \"nats_connected\": true, \"sender_last_error\": null, \"sender_published\": 512, \"sender_reconciled\": 0}"
+    },
+    {
+      "name": "disk: net queue allocation over empty queue <= 12 MiB (tree + temp + deleted-open counted)",
+      "ok": true,
+      "detail": "baseline=4096 final_total=315392 tree=315392 deleted_open(pid)=0 deleted_open(all procs)=0 delta=311296 bytes = 0.2969 MiB limit=12 MiB; gateway disk report={'root': '/workspace/solution/run-queue/queue-disk', 'allocated_bytes': 315392, 'file_count': 5, 'deleted_open_bytes': 0, 'total_allocated_bytes': 315392}"
+    },
+    {
+      "name": "disk: no deleted-but-still-open queue files remain after reclaim",
+      "ok": true,
+      "detail": "pid=0 all=0"
+    },
+    {
+      "name": "disk: list A still reads exactly the state seen when opened",
+      "ok": true,
+      "detail": "entries_now=504 entries_then=504"
+    },
+    {
+      "name": "disk: list B still reads exactly the state seen when opened",
+      "ok": true,
+      "detail": "entries_now=504 entries_then=504"
+    },
+    {
+      "name": "disk: paging boundary read HL-000001",
+      "ok": true,
+      "detail": "got [{'order': 11, 'source': 'disk-a', 'accept_id': 'sample-0005', 'state': 'delivered', 'stream_seq': 11}, {'order': 12, 'source': 'disk-b', 'accept_id': 'sample-0005', 'state': 'delivered', 'stream_seq': 12}]"
+    },
+    {
+      "name": "disk: page size 1 read HL-000001",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "disk: paging boundary read HL-000002",
+      "ok": true,
+      "detail": "got [{'order': 11, 'source': 'disk-a', 'accept_id': 'sample-0005', 'state': 'delivered', 'stream_seq': 11}, {'order': 12, 'source': 'disk-b', 'accept_id': 'sample-0005', 'state': 'delivered', 'stream_seq': 12}]"
+    },
+    {
+      "name": "disk: page size 1 read HL-000002",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "disk: reclaimed old ids still dedup to same acceptance/seq and reject changed body",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "disk: target stream holds exactly the 512 disk messages (once each)",
+      "ok": true,
+      "detail": "stream state={'first_seq': 1, 'last_seq': 512, 'messages': 512} entries=512"
+    },
+    {
+      "name": "disk: every sample is retrievable from the stream by source+accept id with original bytes and real seq",
+      "ok": true,
+      "detail": "problems=[]"
+    },
+    {
+      "name": "disk: gateway verify API reports verified with matching hash online",
+      "ok": true,
+      "detail": "{\"ok\": true, \"source\": \"disk-a\", \"accept_id\": \"sample-0000\", \"record_state\": \"delivered\", \"recorded_seq\": 1, \"expected_sha256\": \"795c7dced20c49ab55b5eee4a73636507f7ba174e6ebe0e35d4bd4186794a854\", \"subject\": \"field.gateway.ZGlzay1h.c2FtcGxlLTAwMDA\", \"verification\": \"verified\", \"matches\": true, \"stream_seq\": 1, \"actual_sha256\": \"795c7dced20c49ab55b5eee4a73636507f7ba174e6ebe0e35d4bd4186794a854\"}"
+    },
+    {
+      "name": "sem: accept/retry/mismatch/unknown matrix and delivery",
+      "ok": true,
+      "detail": "seq=513"
+    },
+    {
+      "name": "sem: post-delivery retry returns original acceptance + same stream seq",
+      "ok": true,
+      "detail": "retry={'ok': True, 'key': 'de93cabf013519e16c5698376f6c1e9a6b7ecdf9a140011e93a00fde86826e86', 'source': 'sem-a', 'aid': 'acc-1', 'order': 1, 'sha': '6004fa500e94ddf72dc1d950913fb564242620c6c45232cabbaccbce17520dc5', 'size': 4096, 'state': 'delivered', 'seq': 513, 'accepted_at': 1796921411.8530521, 'delivered_at': 1796921411.9455924, 'receipt_how': 'publish', 'reused': True} original_seq=513"
+    },
+    {
+      "name": "sem: same accept id name on two sources are independent acceptances",
+      "ok": true,
+      "detail": "orders=2,3"
+    },
+    {
+      "name": "sem: handover snapshot freezes state at open despite later delivery/accept",
+      "ok": true,
+      "detail": "snapshot_total=53 read=53 equal=True"
+    },
+    {
+      "name": "sem: reclaim works",
+      "ok": true,
+      "detail": "{\"removed_orphan_or_delivered_blobs\": 53, \"wal_compacted\": true}"
+    },
+    {
+      "name": "sem: restart preserves delivered sequence, lists and dedup; new sends continue",
+      "ok": true,
+      "detail": "seq=513 before=513 list_equal=True"
+    },
+    {
+      "name": "sem: stream oracle confirms matrix, exactly-once and per-source ordering",
+      "ok": true,
+      "detail": "problems=[] mix_errs=[] stream_state={'first_seq': 1, 'last_seq': 567, 'messages': 567}"
+    },
+    {
+      "name": "fault A: lost ack recovered within/around dedup window with original seq",
+      "ok": true,
+      "detail": "dropped_ack={'stream': 'FIELD_GATEWAY', 'seq': 568} gateway_seq=568 stream_copies=1"
+    },
+    {
+      "name": "fault B: gateway SIGKILLed after server stored fb-1 (ack dropped)",
+      "ok": true,
+      "detail": "original stream seq=569"
+    },
+    {
+      "name": "fault B: after window expiry + restart, original seq recovered and no duplicate",
+      "ok": true,
+      "detail": "orig=569 recovered=569 copies=1 how=reconcile; log_tail=[fieldqueue 16:50:27] gateway listening on http://127.0.0.1:47477 data_dir=/workspace/solution/run-queue/queue-fault nats=nats://127.0.0.1:57891 stream=FIELD_GATEWAY prefix=field.gateway\n[fieldqueue 16:50:27] connected to nats://127.0.0.1:57891; stream=FIELD_GATEWAY\n[fieldqueue 16:50:27] reconciled fault-b/fb-1 -> stream seq 569 (original message recovered)"
+    },
+    {
+      "name": "crash: two handover lists opened before kill storm",
+      "ok": true,
+      "detail": "totals=24,24"
+    },
+    {
+      "name": "crash: submission driver survived kill/restart cycles",
+      "ok": true,
+      "detail": "driver_errors=21 confirmed=99/120"
+    },
+    {
+      "name": "crash: every already-returned acceptance preserved with same order",
+      "ok": true,
+      "detail": "violations=[] confirmed=99"
+    },
+    {
+      "name": "crash: all planned acceptances delivered after storm",
+      "ok": true,
+      "detail": "{\"ok\": true, \"total\": 144, \"accepted\": 0, \"delivered\": 144, \"pending\": 0, \"nats_connected\": true, \"sender_last_error\": null, \"sender_published\": 98, \"sender_reconciled\": 0}"
+    },
+    {
+      "name": "crash: each planned sample appears exactly once with correct body/seq after storms",
+      "ok": true,
+      "detail": "problems=[] stream={'first_seq': 1, 'last_seq': 713, 'messages': 713}"
+    },
+    {
+      "name": "crash: pre-storm handover lists survive kill storms and reclaim reads",
+      "ok": true,
+      "detail": "l1=24/24 l2=24/24"
+    },
+    {
+      "name": "crash: reclaim after kill-during-reclaim storm succeeds",
+      "ok": true,
+      "detail": "{\"wal_compacted\": true, \"removed_orphan_or_delivered_blobs\": 0}"
+    },
+    {
+      "name": "crash: lists/dedup/seq intact after reclaim crashes; no deleted-open files",
+      "ok": true,
+      "detail": "list_eq=True seq=570 deleted_open=0"
+    },
+    {
+      "name": "offline: gateway accepts all 8 samples while JetStream is down",
+      "ok": true,
+      "detail": "results=8/8 errors=[]"
+    },
+    {
+      "name": "offline: same-body retry returns same acceptance; changed body rejected while offline",
+      "ok": true,
+      "detail": "retry=True order=1 orig=1 mismatch=True"
+    },
+    {
+      "name": "offline: local status shows accepted; verify explicitly returns temporarily_unverifiable",
+      "ok": true,
+      "detail": "verify_states={'temporarily_unverifiable'}"
+    },
+    {
+      "name": "offline: sender reports JetStream disconnected",
+      "ok": true,
+      "detail": "stats={'ok': True, 'total': 8, 'accepted': 8, 'delivered': 0, 'pending': 8, 'nats_connected': False, 'sender_last_error': \"nats error: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 57891)\", 'sender_published': 0, 'sender_reconciled': 0}"
+    },
+    {
+      "name": "offline: nats-server back on same port with persistent stream store",
+      "ok": true,
+      "detail": "port=57891"
+    },
+    {
+      "name": "offline: all 8 accepted samples delivered after network restored",
+      "ok": true,
+      "detail": "{\"ok\": true, \"total\": 8, \"accepted\": 0, \"delivered\": 8, \"pending\": 0, \"nats_connected\": true, \"sender_last_error\": \"nats error: ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 57891)\", \"sender_published\": 8, \"sender_reconciled\": 0}"
+    },
+    {
+      "name": "offline: exactly-once bodies/seqs and per-source ordering after restore; verify verified",
+      "ok": true,
+      "detail": "problems=[] verified=True"
+    }
+  ]
+}

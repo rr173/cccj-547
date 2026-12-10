@@ -1,0 +1,6 @@
+[fieldqueue 16:50:27] gateway listening on http://127.0.0.1:47477 data_dir=/workspace/solution/run-queue/queue-fault nats=nats://127.0.0.1:57891 stream=FIELD_GATEWAY prefix=field.gateway
+[fieldqueue 16:50:27] connected to nats://127.0.0.1:57891; stream=FIELD_GATEWAY
+[fieldqueue 16:50:27] reconciled fault-b/fb-1 -> stream seq 569 (original message recovered)
+[fieldqueue 16:50:29] received signal 15; shutting down
+[fieldqueue 16:50:29] NATS disconnected; queue keeps accepting, sender will retry
+[fieldqueue 16:50:29] gateway stopped

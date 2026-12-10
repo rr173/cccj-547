@@ -1,5 +1,14 @@
 # 标定值在线接管（基于 nats-py 的校准 KV 接入层）
 
+> **本次任务交付：可重启的现场发件队列 `fieldqueue/`（采样报文 → JetStream，
+> 恰好一次、交班快照、崩溃恢复、≤12 MiB 磁盘预算）。**
+> 完整设计与 API 契约见 **[QUEUE.md](QUEUE.md)**；一键完整验收：
+> `./tests/acceptance/run_queue_acceptance.sh`（最近一次 512×96 KiB 负载
+> 47/47 检查通过，磁盘净增 0.297 MiB）；单元测试 `python3 tests/unit/test_fieldqueue.py`。
+> 启动网关：`./run_queue_gateway.sh --data-dir <dir> --nats-url nats://127.0.0.1:4222
+> --stream FIELD_GATEWAY --subject-prefix field.gateway --port 8097`。
+> 以下为同仓既有「标定值在线接管 / 发布工作区」任务的文档，保持不变。
+
 在 nats-py 之上实现的单实例接入层 `calib-access`：以**站点 + 探头键**为两站提供
 标定值的读、写、删除与变更订阅，并支持在业务运行期间把一个站点的存储从源
 JetStream **在线接管**到目标 JetStream，同时让短时离线的告警分析端用旧游标补齐
