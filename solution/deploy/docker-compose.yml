@@ -1,0 +1,84 @@
+# Acceptance environment: independent source/target JetStream containers,
+# one access-layer instance, two independent workload-client containers and
+# one alarm-analyzer container.  The orchestrator runs on the host
+# (tests/acceptance/run_compose.sh drives the whole scenario).
+services:
+  nats-source:
+    image: nats:2.10-alpine
+    command: ["-js"]
+    ports:
+      - "4222:4222"
+
+  nats-target:
+    image: nats:2.10-alpine
+    command: ["-js"]
+    ports:
+      - "4223:4222"
+
+  access:
+    build:
+      context: ../..
+      dockerfile: solution/deploy/Dockerfile.access
+    depends_on:
+      - nats-source
+      - nats-target
+    volumes:
+      # The routing config lives on a writable mount: the migration rewrites
+      # it when the route flips, and POST /admin/reload re-reads it.
+      - ./run/config:/etc/calib
+      - ./run:/run/calib
+    ports:
+      - "8080:8080"
+
+  client-a:
+    build:
+      context: ../..
+      dockerfile: solution/deploy/Dockerfile.client
+    depends_on:
+      - access
+    environment:
+      CLIENT_SCRIPT: workload.py
+      ACCESS_URL: http://access:8080
+      SITE: site-a
+      KEYS: probe-1,probe-2,probe-3,probe-4,probe-5,probe-8,probe-9
+      RATE_PER_SEC: "6"
+      CLIENT_ID: client-a
+      LOG_FILE: /run/calib/client-a.jsonl
+      EXPECTED_FILE: /run/calib/expected-site-a.json
+    volumes:
+      - ./run:/run/calib
+
+  client-b:
+    build:
+      context: ../..
+      dockerfile: solution/deploy/Dockerfile.client
+    depends_on:
+      - access
+    environment:
+      CLIENT_SCRIPT: workload.py
+      ACCESS_URL: http://access:8080
+      SITE: site-b
+      KEYS: probe-1,probe-2,probe-3,probe-7,probe-8
+      RATE_PER_SEC: "6"
+      CLIENT_ID: client-b
+      LOG_FILE: /run/calib/client-b.jsonl
+      EXPECTED_FILE: /run/calib/expected-site-b.json
+    volumes:
+      - ./run:/run/calib
+
+  analyzer:
+    build:
+      context: ../..
+      dockerfile: solution/deploy/Dockerfile.client
+    depends_on:
+      - access
+    environment:
+      CLIENT_SCRIPT: analyzer.py
+      ACCESS_URL: http://access:8080
+      SITE: site-a
+      OFFLINE_AFTER_SEC: "6"
+      OFFLINE_FOR_SEC: "22"
+      LOG_FILE: /run/calib/analyzer.jsonl
+      CURSOR_FILE: /run/calib/analyzer.cursor
+    volumes:
+      - ./run:/run/calib

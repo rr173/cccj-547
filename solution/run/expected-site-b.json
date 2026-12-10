@@ -1,0 +1,17 @@
+{
+  "probe-1": {
+    "value": "Y2xpZW50LWItMDAwMDAxMDQtODI1NDM2YzY="
+  },
+  "probe-2": {
+    "value": "Y2xpZW50LWItMDAwMDAxMDYtYzEyZThmOGE="
+  },
+  "probe-7": {
+    "value": "Y2xpZW50LWItMDAwMDAxMDctYWIzNTA5ZTU="
+  },
+  "probe-3": {
+    "deleted": true
+  },
+  "probe-8": {
+    "value": "Y2xpZW50LWItMDAwMDAxMTAtMGNkZjYyN2I="
+  }
+}

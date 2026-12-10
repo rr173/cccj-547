@@ -1,0 +1,19 @@
+{
+  "sites": {
+    "site-a": {
+      "servers": ["nats://127.0.0.1:4222"],
+      "buckets": {
+        "calib": "calib"
+      }
+    },
+    "site-b": {
+      "servers": ["nats://127.0.0.1:4223"],
+      "buckets": {
+        "calib": "calib"
+      }
+    }
+  },
+  "migration": {
+    "target_servers": ["nats://127.0.0.1:4223"]
+  }
+}

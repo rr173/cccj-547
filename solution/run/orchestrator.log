@@ -1,0 +1,59 @@
+2026-12-10 06:24:02,716 INFO orchestrator [t=  1.0s] access layer healthy
+2026-12-10 06:24:02,720 INFO orchestrator [t=  1.0s] seeded ['nats://127.0.0.1:4222']: probe-7=b'11' probe-seed=b'seed-a'
+2026-12-10 06:24:02,730 INFO orchestrator [t=  1.0s] seeded ['nats://127.0.0.1:4223']: probe-7=b'22' probe-seed=b'seed-b'
+2026-12-10 06:24:03,736 INFO orchestrator [t=  2.0s] both clients writing (site-a seq=5, site-b seq=6)
+2026-12-10 06:24:03,736 INFO orchestrator [t=  2.0s] --- smooth reload under traffic ---
+2026-12-10 06:24:03,738 INFO orchestrator [t=  2.0s] routing reloaded: ['site-a', 'site-b']
+2026-12-10 06:24:09,743 INFO orchestrator [t=  8.0s] --- starting migration of site-a ---
+2026-12-10 06:24:09,746 INFO orchestrator [t=  8.0s] migration started: copying
+2026-12-10 06:24:09,755 INFO orchestrator [t=  8.0s] special probe-7 sequence done at seqs 35,36,37
+2026-12-10 06:24:09,755 INFO orchestrator [t=  8.0s] --- smooth reload while migration is copying ---
+2026-12-10 06:24:09,756 INFO orchestrator [t=  8.0s] routing reloaded: ['site-a', 'site-b']
+2026-12-10 06:24:10,763 INFO orchestrator [t=  9.1s] migration completed: rounds=5 copied=9 source_retirable=True
+2026-12-10 06:24:10,764 INFO orchestrator [t=  9.1s] CHECK PASS: old route drained
+2026-12-10 06:24:10,764 INFO orchestrator [t=  9.1s] --- reload with migration-persisted config ---
+2026-12-10 06:24:10,767 INFO orchestrator [t=  9.1s] routing reloaded: ['site-a', 'site-b']
+2026-12-10 06:24:10,768 INFO orchestrator [t=  9.1s] CHECK PASS: site-a route flipped to target instance with site-owned bucket
+2026-12-10 06:24:10,768 INFO orchestrator [t=  9.1s] CHECK PASS: site-b route untouched
+2026-12-10 06:24:10,768 INFO orchestrator [t=  9.1s] --- stopping source JetStream ---
+2026-12-10 06:24:10,768 INFO orchestrator [t=  9.1s] source stop: kill 1561
+2026-12-10 06:24:12,772 INFO orchestrator [t= 11.1s] --- waiting for the analyzer to resume with its old cursor ---
+2026-12-10 06:24:30,809 INFO orchestrator [t= 29.1s] analyzer resumed with its stored cursor
+2026-12-10 06:24:30,817 INFO orchestrator [t= 29.1s] post-resume probe written at seq 138; letting the analyzer follow
+2026-12-10 06:24:34,819 INFO orchestrator [t= 33.1s] --- stopping workload clients ---
+2026-12-10 06:24:34,819 INFO orchestrator [t= 33.1s] clients stop: kill 1583 1584
+2026-12-10 06:24:38,830 INFO orchestrator [t= 37.1s] --- stopping analyzer ---
+2026-12-10 06:24:38,831 INFO orchestrator [t= 37.1s] analyzer stop: kill 1585
+2026-12-10 06:24:40,845 INFO orchestrator [t= 39.1s] CHECK PASS: site-a client: zero unexpected failures/mismatches
+2026-12-10 06:24:40,845 INFO orchestrator [t= 39.1s] CHECK PASS: site-a client: finished and wrote stats
+2026-12-10 06:24:40,845 INFO orchestrator [t= 39.1s] CHECK PASS: site-b client: zero unexpected failures/mismatches
+2026-12-10 06:24:40,845 INFO orchestrator [t= 39.1s] CHECK PASS: site-b client: finished and wrote stats
+2026-12-10 06:24:40,846 INFO orchestrator [t= 39.1s] CHECK PASS: site-a change log == confirmed business writes (migration ops absent)
+2026-12-10 06:24:40,846 INFO orchestrator [t= 39.1s] CHECK PASS: site-a change log sequences contiguous from 1
+2026-12-10 06:24:40,846 INFO orchestrator [t= 39.1s] CHECK PASS: site-b change log == confirmed business writes (migration ops absent)
+2026-12-10 06:24:40,846 INFO orchestrator [t= 39.1s] CHECK PASS: site-b change log sequences contiguous from 1
+2026-12-10 06:24:40,846 INFO orchestrator [t= 39.1s] CHECK PASS: analyzer minted its cursor
+2026-12-10 06:24:40,846 INFO orchestrator [t= 39.1s] CHECK PASS: analyzer received exactly the site-a changes after its cursor (exactly-once, ordered)
+2026-12-10 06:24:40,846 INFO orchestrator [t= 39.1s] CHECK PASS: analyzer: no duplicates, in commit order
+2026-12-10 06:24:40,847 INFO orchestrator [t= 39.1s] CHECK PASS: analyzer: no other site's data in the feed
+2026-12-10 06:24:40,847 INFO orchestrator [t= 39.1s] CHECK PASS: analyzer saw change/delete/recreate of probe-7 in order
+2026-12-10 06:24:40,847 INFO orchestrator [t= 39.1s] CHECK PASS: analyzer resumed with its stored cursor
+2026-12-10 06:24:40,847 INFO orchestrator [t= 39.1s] CHECK PASS: analyzer caught up with new writes after resuming
+2026-12-10 06:24:40,847 INFO orchestrator [t= 39.1s] CHECK PASS: analyzer received a brand-new write after resuming (live follow)
+2026-12-10 06:24:40,849 INFO orchestrator [t= 39.1s] CHECK PASS: site-a seeded value migrated
+2026-12-10 06:24:40,853 INFO orchestrator [t= 39.1s] CHECK PASS: site-b seeded value intact
+2026-12-10 06:24:40,855 INFO orchestrator [t= 39.1s] CHECK PASS: site-a probe-7 == 11 after recreate
+2026-12-10 06:24:40,856 INFO orchestrator [t= 39.1s] CHECK PASS: site-a post-resume probe readable on the target
+2026-12-10 06:24:40,858 INFO orchestrator [t= 39.1s] CHECK PASS: final site-a/probe-1 == last confirmed write
+2026-12-10 06:24:40,859 INFO orchestrator [t= 39.1s] CHECK PASS: final site-a/probe-2 deleted
+2026-12-10 06:24:40,861 INFO orchestrator [t= 39.1s] CHECK PASS: final site-a/probe-3 deleted
+2026-12-10 06:24:40,862 INFO orchestrator [t= 39.2s] CHECK PASS: final site-a/probe-4 == last confirmed write
+2026-12-10 06:24:40,864 INFO orchestrator [t= 39.2s] CHECK PASS: final site-a/probe-5 == last confirmed write
+2026-12-10 06:24:40,865 INFO orchestrator [t= 39.2s] CHECK PASS: final site-a/probe-8 == last confirmed write
+2026-12-10 06:24:40,866 INFO orchestrator [t= 39.2s] CHECK PASS: final site-a/probe-9 == last confirmed write
+2026-12-10 06:24:40,868 INFO orchestrator [t= 39.2s] CHECK PASS: final site-b/probe-1 == last confirmed write
+2026-12-10 06:24:40,869 INFO orchestrator [t= 39.2s] CHECK PASS: final site-b/probe-2 == last confirmed write
+2026-12-10 06:24:40,870 INFO orchestrator [t= 39.2s] CHECK PASS: final site-b/probe-3 deleted
+2026-12-10 06:24:40,871 INFO orchestrator [t= 39.2s] CHECK PASS: final site-b/probe-7 == last confirmed write
+2026-12-10 06:24:40,873 INFO orchestrator [t= 39.2s] CHECK PASS: final site-b/probe-8 == last confirmed write
+2026-12-10 06:24:40,873 INFO orchestrator ACCEPTANCE PASSED

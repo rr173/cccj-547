@@ -1,0 +1,19 @@
+{
+  "sites": {
+    "site-a": {
+      "servers": ["nats://nats-source:4222"],
+      "buckets": {
+        "calib": "calib"
+      }
+    },
+    "site-b": {
+      "servers": ["nats://nats-target:4222"],
+      "buckets": {
+        "calib": "calib"
+      }
+    }
+  },
+  "migration": {
+    "target_servers": ["nats://nats-target:4222"]
+  }
+}
